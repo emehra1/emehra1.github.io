@@ -1,9 +1,7 @@
 # Minimal GitHub Pages configuration.
 # index.html, assets/, and images/ are static files served verbatim by GitHub Pages.
-# Exclude the local archive and repository docs from the deployed site.
 
 exclude:
-  - archive
   - README.md
   - .DS_Store
   - images/.DS_Store

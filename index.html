@@ -61,7 +61,7 @@
   }
   </script>
 
-  <!-- Restore saved theme before first paint -->
+  <!-- Restore theme & prepare progressive scroll choreography before first paint -->
   <script>
     (function () {
       try {
@@ -69,6 +69,11 @@
           document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (e) {}
+
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('anim-ready');
+      }
     })();
   </script>
 
@@ -78,9 +83,12 @@
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="page">
-    <!-- Top Navigation -->
-    <header class="topbar">
+  <!-- Original particle network background -->
+  <div id="particles-js" aria-hidden="true"></div>
+
+  <!-- Sticky minimal top bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
       <nav class="topbar__nav" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#research">Research</a>
@@ -93,18 +101,20 @@
         <a href="#contact">Contact</a>
       </nav>
       <button class="theme-switch" id="themeToggle" type="button" aria-label="Switch to light mode">Light</button>
-    </header>
+    </div>
+  </header>
 
+  <div class="page">
     <main id="main">
-      <!-- Masthead / Identity -->
+      <!-- Masthead -->
       <section class="masthead">
         <div class="masthead__text">
-          <h1 class="masthead__name">Eshan Mehra</h1>
-          <p class="masthead__title">
+          <h1 class="masthead__name" data-hero-reveal style="--d: 0ms">Eshan Mehra</h1>
+          <p class="masthead__title" data-hero-reveal style="--d: 90ms">
             Buenrostro Lab, Broad Institute of MIT and Harvard<br>
             A.B. Chemistry &amp; Physics and Human Developmental &amp; Regenerative Biology, Harvard University (2027)
           </p>
-          <ul class="inline-links" aria-label="Links">
+          <ul class="inline-links" aria-label="Links" data-hero-reveal style="--d: 170ms">
             <li><a href="mailto:emehra@broadinstitute.org">Email</a></li>
             <li><a href="https://eshanmehra.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a></li>
             <li><a href="https://scholar.google.com/citations?user=nJMnE9EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
@@ -114,7 +124,7 @@
           </ul>
         </div>
 
-        <div class="masthead__photo">
+        <div class="masthead__photo" data-hero-reveal style="--d: 130ms">
           <img
             src="images/profile.jpg"
             alt="Eshan Mehra"
@@ -126,199 +136,250 @@
       </section>
 
       <!-- About -->
-      <section class="band" id="about">
-        <h2 class="band__label">About</h2>
+      <section class="band" id="about" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>About</h2>
         <div class="band__body prose">
-          <p>
+          <p data-reveal style="--stagger: 0">
             While powerful, medicine regularly waits for failure, letting disease manifest before intervening at emotional, financial, and physical costs. By then, the underlying biological decline has progressed for years, unseen. Training in cancer biology and public health, I understood why help arrives late: biological mechanisms of decline are hard to see and even harder to intervene in. Decline in health is not immediate but a gradual loss of regulation and accumulation of molecular damage shaped by environment, lifestyle, and stress. This loss is what we fail to understand and therefore fail to prevent.
           </p>
-          <p>
+          <p data-reveal style="--stagger: 1">
             It tracks with one variable above all: age. In the United States, the median cancer diagnosis comes at 66, the first heart attack near 65, and dementia at 83. Because many chronic diseases cluster in later years, therapeutic victories feel small. Cure every cancer and you add only two or three years to average lifespan, fewer still of quality, because often the same person meets another form of decline.
           </p>
-          <p>
+          <p data-reveal style="--stagger: 2">
             So I build tools to make underlying drivers of chronic diseases visible, focusing on methods that read how regulatory programs in individual cells drift off course before disease manifests.
           </p>
-          <p>
+          <p data-reveal style="--stagger: 3">
             The other half of the work is that this field is small on purpose. A few thousand scientists and roughly a billion dollars a year sit against the hundreds of billions spent treating disease after the damage is done. Insurers reimburse treatment, not prevention; trials are built around single diseases, not the drivers beneath them. Good ideas die twice, first in the gaps between people who never meet and then against incentives that make prevention nobody's job.
           </p>
-          <p>
+          <p data-reveal style="--stagger: 4">
             So I build rooms too. Connective work is not peripheral to this science. In a field this young, it is how the science moves at all.
           </p>
         </div>
       </section>
 
       <!-- Research -->
-      <section class="band" id="research">
-        <h2 class="band__label">Research</h2>
+      <section class="band" id="research" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>Research</h2>
         <div class="band__body">
-          <div class="feature-list">
-            <article class="feature-item">
-              <a class="feature-item__thumb" href="https://www.buenrostrolab.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/buenrostro.jpg" alt="" width="1200" height="728" loading="lazy" decoding="async">
-              </a>
-              <div class="feature-item__text">
-                <h3>
-                  <a href="https://www.buenrostrolab.com/" target="_blank" rel="noopener noreferrer">Buenrostro Lab</a>
-                </h3>
-                <p class="item-meta">Broad Institute of MIT and Harvard</p>
-                <p>
+          <div class="card-grid card-grid--research">
+            <a class="work-card work-card--featured" href="https://www.buenrostrolab.com/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 0">
+              <div class="work-card__media parallax-media">
+                <img src="images/cards/buenrostro.jpg" alt="Broad Institute of MIT and Harvard" width="1200" height="728" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Buenrostro Lab</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__meta">Broad Institute of MIT and Harvard</p>
+                <p class="work-card__desc">
                   With Jason Buenrostro and Patrick Griffin, I am developing next-generation single-cell omics tools to resolve the regulatory programs that govern cell state and fate under aging and chronic early life stress.
                 </p>
               </div>
-            </article>
+            </a>
 
-            <article class="feature-item">
-              <a class="feature-item__thumb" href="https://www.syntheticimmunity.net/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/synthetic-immunity.jpg" alt="" width="1400" height="1400" loading="lazy" decoding="async">
-              </a>
-              <div class="feature-item__text">
-                <h3>
-                  <a href="https://www.syntheticimmunity.net/" target="_blank" rel="noopener noreferrer">Synthetic Immunity Lab</a>
-                </h3>
-                <p class="item-meta">Dana-Farber Cancer Institute</p>
-                <p>
+            <a class="work-card" href="https://www.syntheticimmunity.net/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 1">
+              <div class="work-card__media parallax-media">
+                <img src="images/cards/synthetic-immunity.jpg" alt="Dana-Farber Cancer Institute" width="1400" height="1400" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Synthetic Immunity Lab</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__meta">Dana-Farber Cancer Institute</p>
+                <p class="work-card__desc">
                   With Ming-Ru Wu, I built logic-gated circuits inducing an immortalized &ldquo;zombie T-cell&rdquo; state in primary murine CD8<sup>+</sup> T cells, then tested whether those cells resist exhaustion in mice carrying B16F10 melanomas.
                 </p>
               </div>
-            </article>
+            </a>
 
-            <article class="feature-item">
-              <a class="feature-item__thumb" href="https://labs.feinberg.northwestern.edu/gao/index.html" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/gao-lab.jpg" alt="" width="960" height="540" loading="lazy" decoding="async">
-              </a>
-              <div class="feature-item__text">
-                <h3>
-                  <a href="https://labs.feinberg.northwestern.edu/gao/index.html" target="_blank" rel="noopener noreferrer">Gao Lab</a>
-                </h3>
-                <p class="item-meta">Northwestern University Feinberg School of Medicine</p>
-                <p>
+            <a class="work-card" href="https://labs.feinberg.northwestern.edu/gao/index.html" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 2">
+              <div class="work-card__media parallax-media">
+                <img src="images/cards/gao-lab.jpg" alt="Northwestern University Feinberg School of Medicine" width="960" height="540" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Gao Lab</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__meta">Northwestern University Feinberg School of Medicine</p>
+                <p class="work-card__desc">
                   With Ruli Gao, I analyzed Nanopore scRNA-seq from patient-matched renal cell carcinomas and their brain metastases, mapping the transcriptional programs of metastatic progression to find targetable tumor and immune populations.
                 </p>
               </div>
-            </article>
+            </a>
           </div>
         </div>
       </section>
 
       <!-- Experience -->
-      <section class="band" id="experience">
-        <h2 class="band__label">Experience</h2>
+      <section class="band" id="experience" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>Experience</h2>
         <div class="band__body">
-          <div class="catalog-grid">
-            <article class="catalog-item">
-              <a class="catalog-item__media media--cover" href="https://immuneagingseries.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/immune-aging.jpg" alt="" width="1400" height="1050" loading="lazy" decoding="async">
-              </a>
-              <h3><a href="https://immuneagingseries.org/" target="_blank" rel="noopener noreferrer">Immune Aging Series</a></h3>
-              <p>
-                Founded a three-evening symposium at The Engine convening ~100 leaders across academia, biotech, pharma, and venture on immune targets in chronic disease. Funded by the Aoki Foundation and TIME Initiative.
-              </p>
-            </article>
-
-            <article class="catalog-item">
-              <a class="catalog-item__media media--cover" href="https://aging-initiative.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/aging-initiative.jpg" alt="" width="1200" height="699" loading="lazy" decoding="async">
-              </a>
-              <h3><a href="https://aging-initiative.org/" target="_blank" rel="noopener noreferrer">Aging Initiative at Harvard</a></h3>
-              <p>
-                Started as a handful of students in a dining hall; now a nonprofit of more than three thousand people. I led external partnerships, raising $10,000+ from biotech companies and research institutions and building an advisory board bridging academia, industry, and policy.
-              </p>
-            </article>
-
-            <article class="catalog-item">
-              <div class="catalog-item__media media--logo media--parchment" aria-hidden="true">
-                <img src="images/cards/time.webp" alt="" width="1500" height="930" loading="lazy" decoding="async">
+          <div class="card-grid card-grid--two">
+            <a class="work-card" href="https://immuneagingseries.org/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 0">
+              <div class="work-card__media work-card__media--exp parallax-media">
+                <img src="images/cards/immune-aging.jpg" alt="Molecular visualization of APC and T-cell receptors" width="1400" height="1050" loading="lazy" decoding="async">
               </div>
-              <h3>TIME Initiative</h3>
-              <p>
-                1 of 25 fellows backed by the Academy for Health &amp; Lifespan Research. I directed and hosted TIME Cast, interviewing leaders in aging biology, biotechnology, and policy to get the field's arguments in front of people outside it.
-              </p>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Immune Aging Series</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
+                  Founded a three-evening symposium at The Engine convening ~100 leaders across academia, biotech, pharma, and venture on immune targets in chronic disease. Funded by the Aoki Foundation and TIME Initiative.
+                </p>
+              </div>
+            </a>
+
+            <a class="work-card" href="https://aging-initiative.org/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 1">
+              <div class="work-card__media work-card__media--exp work-card__media--banner">
+                <img src="images/cards/aging-initiative.jpg" alt="Aging Initiative at Harvard" width="1200" height="699" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Aging Initiative at Harvard</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
+                  Started as a handful of students in a dining hall; now a nonprofit of more than three thousand people. I led external partnerships, raising $10,000+ from biotech companies and research institutions and building an advisory board bridging academia, industry, and policy.
+                </p>
+              </div>
+            </a>
+
+            <article class="work-card work-card--static" data-reveal style="--stagger: 0">
+              <div class="work-card__media work-card__media--exp media--logo media--parchment">
+                <img src="images/cards/time.webp" alt="TIME Initiative" width="1500" height="930" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>TIME Initiative</h3>
+                </div>
+                <p class="work-card__desc">
+                  1 of 25 fellows backed by the Academy for Health &amp; Lifespan Research. I directed and hosted TIME Cast, interviewing leaders in aging biology, biotechnology, and policy to get the field's arguments in front of people outside it.
+                </p>
+              </div>
             </article>
 
-            <article class="catalog-item">
-              <a class="catalog-item__media media--logo media--norn" href="https://norn.group/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/norn.webp" alt="" width="1500" height="1500" loading="lazy" decoding="async">
-              </a>
-              <h3><a href="https://norn.group/" target="_blank" rel="noopener noreferrer">Nexus Fellowship</a></h3>
-              <p>
-                I write strategy memos on how aging-biology findings actually reach clinical practice and R&amp;D pipelines. We scope and fund experimental initiatives sitting between academia, biotechnology, and policy.
-              </p>
-            </article>
+            <a class="work-card" href="https://norn.group/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 1">
+              <div class="work-card__media work-card__media--exp media--logo media--norn">
+                <img src="images/cards/norn.webp" alt="Norn Group" width="1500" height="1500" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Nexus Fellowship</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
+                  I write strategy memos on how aging-biology findings actually reach clinical practice and R&amp;D pipelines. We scope and fund experimental initiatives sitting between academia, biotechnology, and policy.
+                </p>
+              </div>
+            </a>
 
-            <article class="catalog-item">
-              <a class="catalog-item__media media--logo media--ice" href="https://www.changemakersinaging.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/foa-summit.png" alt="" width="1200" height="922" loading="lazy" decoding="async">
-              </a>
-              <h3><a href="https://www.changemakersinaging.org/" target="_blank" rel="noopener noreferrer">Changemakers in Aging</a></h3>
-              <p>
-                Co-founded the organization and co-hosted its Future of Aging Summit at the 2025 Gerontological Society of America meeting, bringing together 100+ people from academia, industry, and policy to debate what clinical research in aging should look like.
-              </p>
-            </article>
+            <a class="work-card" href="https://www.changemakersinaging.org/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 0">
+              <div class="work-card__media work-card__media--exp media--logo media--ice">
+                <img src="images/cards/foa-summit.png" alt="Changemakers in Aging" width="1200" height="922" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Changemakers in Aging</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
+                  Co-founded the organization and co-hosted its Future of Aging Summit at the 2025 Gerontological Society of America meeting, bringing together 100+ people from academia, industry, and policy to debate what clinical research in aging should look like.
+                </p>
+              </div>
+            </a>
 
-            <article class="catalog-item">
-              <a class="catalog-item__media media--logo media--noir" href="https://nucleate.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/nucleate.png" alt="" width="1200" height="627" loading="lazy" decoding="async">
-              </a>
-              <h3><a href="https://nucleate.org/" target="_blank" rel="noopener noreferrer">Nucleate Aging Biology</a></h3>
-              <p>
-                Co-led a global thematic series on aging biology and longevity biotechnology, moderating panels with founders and investors and writing the resource guides that made the technical case legible to both sides.
-              </p>
-            </article>
+            <a class="work-card" href="https://nucleate.org/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 1">
+              <div class="work-card__media work-card__media--exp media--logo media--noir">
+                <img src="images/cards/nucleate.png" alt="Nucleate" width="1200" height="627" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Nucleate Aging Biology</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
+                  Co-led a global thematic series on aging biology and longevity biotechnology, moderating panels with founders and investors and writing the resource guides that made the technical case legible to both sides.
+                </p>
+              </div>
+            </a>
 
-            <article class="catalog-item">
-              <a class="catalog-item__media media--cover" href="https://www.openbiolab.org/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/openbio.jpg" alt="" width="1200" height="775" loading="lazy" decoding="async">
-              </a>
-              <h3><a href="https://www.openbiolab.org/" target="_blank" rel="noopener noreferrer">Harvard OpenBio</a></h3>
-              <p>
-                Co-founded and chaired the Biosecurity Team; co-hosted the Future of Biology Conference (130+ attendees, keynotes by George Church and Reshma Shetty) and matched 73 underserved students nationwide to research mentors.
-              </p>
-            </article>
+            <a class="work-card" href="https://www.openbiolab.org/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 0">
+              <div class="work-card__media work-card__media--exp work-card__media--banner">
+                <img src="images/cards/openbio.jpg" alt="Harvard Undergraduate OpenBio Laboratory" width="1200" height="775" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Harvard OpenBio</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
+                  Co-founded and chaired the Biosecurity Team; co-hosted the Future of Biology Conference (130+ attendees, keynotes by George Church and Reshma Shetty) and matched 73 underserved students nationwide to research mentors.
+                </p>
+              </div>
+            </a>
 
-            <article class="catalog-item">
-              <a class="catalog-item__media media--logo media--mist" href="https://www.harvardgami.com/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/gami.png" alt="" width="310" height="176" loading="lazy" decoding="async">
-              </a>
-              <h3><a href="https://www.harvardgami.com/" target="_blank" rel="noopener noreferrer">GAMI</a></h3>
-              <p>
-                Co-led a nurse&ndash;patient matching platform for elderly patients in rural India with Udaya Kumar and IISER Tirupati, mapping the delivery bottlenecks that keep trained homecare out of reach.
-              </p>
-            </article>
+            <a class="work-card" href="https://www.harvardgami.com/" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 1">
+              <div class="work-card__media work-card__media--exp media--logo media--mist">
+                <img src="images/cards/gami.png" alt="GAMI" width="310" height="176" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>GAMI</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
+                  Co-led a nurse&ndash;patient matching platform for elderly patients in rural India with Udaya Kumar and IISER Tirupati, mapping the delivery bottlenecks that keep trained homecare out of reach.
+                </p>
+              </div>
+            </a>
           </div>
         </div>
       </section>
 
       <!-- Clinical Experience -->
-      <section class="band" id="clinical">
-        <h2 class="band__label">Clinical Experience</h2>
+      <section class="band" id="clinical" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>Clinical Experience</h2>
         <div class="band__body">
-          <article class="clinical-entry">
-            <figure class="clinical-entry__figure">
+          <article class="work-card work-card--featured work-card--static" data-reveal style="--stagger: 0">
+            <div class="work-card__media work-card__media--uganda parallax-media">
               <img src="images/cards/uganda.jpg" alt="Empower Through Health field team in rural Uganda" width="1400" height="1043" loading="lazy" decoding="async">
-            </figure>
-            <h3>Empower Through Health</h3>
-            <p class="item-meta">Iganga and Buyende Districts, Uganda</p>
-            <p>
-              Lived in the Iganga and Buyende districts of rural Uganda studying what happens to mothers and families after child loss, interviewing them directly to find where psychiatric support disappears inside local medical institutions.
-            </p>
+            </div>
+            <div class="work-card__content">
+              <div class="work-card__head">
+                <h3>Empower Through Health</h3>
+              </div>
+              <p class="work-card__meta">Iganga and Buyende Districts, Uganda</p>
+              <p class="work-card__desc">
+                Lived in the Iganga and Buyende districts of rural Uganda studying what happens to mothers and families after child loss, interviewing them directly to find where psychiatric support disappears inside local medical institutions.
+              </p>
+            </div>
           </article>
         </div>
       </section>
 
       <!-- Writing -->
-      <section class="band" id="writing">
-        <h2 class="band__label">Writing</h2>
+      <section class="band" id="writing" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>Writing</h2>
         <div class="band__body">
           <ul class="plain-list">
-            <li>
+            <li data-reveal style="--stagger: 0">
               <a class="entry-link" href="https://eshanmehra.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a>
               <p>Essays on aging biology, tool-building, and translation.</p>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 1">
               <a class="entry-link" href="https://open.spotify.com/show/2cKPP7AuRMoJFtebMFkeki" target="_blank" rel="noopener noreferrer">TIME Cast</a>
               <p>Directed and hosted. Interviews with leaders in aging biology, biotechnology, and policy.</p>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 2">
               <a class="entry-link" href="https://www.huhpr.org/original-content/2024/2/4/how-the-power-shift-in-healthcare-from-providers-to-insurers-is-eroding-physician-patient-relationships-k8kgy" target="_blank" rel="noopener noreferrer">How the power shift in healthcare from providers to insurers is eroding physician-patient relationships</a>
               <p><span class="author-self">Mehra, E.</span> (2024). <em>Harvard Undergraduate Health Policy Review</em>.</p>
             </li>
@@ -326,14 +387,15 @@
         </div>
       </section>
 
-      <!-- Publications and Presentations -->
-      <section class="band" id="publications">
-        <h2 class="band__label">Publications &amp; Presentations</h2>
+      <!-- Publications & Presentations -->
+      <section class="band" id="publications" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>Publications &amp; Presentations</h2>
         <div class="band__body">
           <div class="sub-block">
-            <h3 class="sub-heading">Abstracts</h3>
+            <h3 class="sub-heading" data-reveal>Abstracts</h3>
             <ol class="ledger">
-              <li>
+              <li data-reveal style="--stagger: 0">
                 <span class="ledger__year">2025</span>
                 <p>
                   Fedorovskyy, M., Dasariraju, S., Simonini, S., <span class="author-self">Mehra, E.</span>, Law, C., Khera, N., Rajagopal, K., &amp; Orkaby, A. (2025).
@@ -346,9 +408,9 @@
           </div>
 
           <div class="sub-block">
-            <h3 class="sub-heading">Presentations</h3>
+            <h3 class="sub-heading" data-reveal>Presentations</h3>
             <ol class="ledger">
-              <li>
+              <li data-reveal style="--stagger: 0">
                 <span class="ledger__year">2026</span>
                 <p>
                   <span class="author-self">Mehra, E.</span>, Griffin, P., Rogers, C., Cooper, B., &amp; Buenrostro, J. (2026).
@@ -356,7 +418,7 @@
                   Poster presentation. Harvard University, Cambridge, MA.
                 </p>
               </li>
-              <li>
+              <li data-reveal style="--stagger: 1">
                 <span class="ledger__year">2025</span>
                 <p>
                   Emani, V., An, D., <span class="author-self">Mehra, E.</span> (2025).
@@ -364,7 +426,7 @@
                   Poster presentation. Harvard University, Cambridge, MA.
                 </p>
               </li>
-              <li>
+              <li data-reveal style="--stagger: 2">
                 <span class="ledger__year">2023</span>
                 <p>
                   <span class="author-self">Mehra, E.</span>, Lu, L., Lin, H.-Y., Shiau, C.-K., Pan, T., &amp; Gao, R. (2023).
@@ -378,124 +440,136 @@
       </section>
 
       <!-- Projects -->
-      <section class="band" id="projects">
-        <h2 class="band__label">Projects</h2>
+      <section class="band" id="projects" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>Projects</h2>
         <div class="band__body">
-          <div class="feature-list">
-            <article class="feature-item">
-              <a class="feature-item__thumb thumb--plate" href="https://drive.google.com/file/d/1jVz_gRrl2Z6W7DQ15xxsLWaqAAJNtu-U/view?usp=sharing" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/scrb155.png" alt="" width="1228" height="748" loading="lazy" decoding="async">
-              </a>
-              <div class="feature-item__text">
-                <h3>
-                  <a href="https://drive.google.com/file/d/1jVz_gRrl2Z6W7DQ15xxsLWaqAAJNtu-U/view?usp=sharing" target="_blank" rel="noopener noreferrer">Chronic Expansion Reprograms Memory CD8<sup>+</sup> T Cells Toward Poised Exhaustion</a>
-                </h3>
-                <p>
+          <div class="card-grid card-grid--three">
+            <a class="work-card work-card--project" href="https://drive.google.com/file/d/1jVz_gRrl2Z6W7DQ15xxsLWaqAAJNtu-U/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 0">
+              <div class="work-card__plate">
+                <img src="images/cards/scrb155.png" alt="Volcano plot and heatmap of CD8+ memory T-cell RNA-seq differential expression" width="1228" height="748" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Chronic Expansion Reprograms Memory CD8<sup>+</sup> T Cells Toward Poised Exhaustion</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
                   Reanalyzed longitudinal RNA-seq and ATAC-seq data to show that repeated CD8<sup>+</sup> T-cell expansion drives epigenetic and transcriptional programs associated with poised exhaustion while preserving proliferative capacity.
                 </p>
               </div>
-            </article>
+            </a>
 
-            <article class="feature-item">
-              <a class="feature-item__thumb thumb--plate thumb--plate-top" href="https://drive.google.com/file/d/1SSYbrn09IO8GH8xXDtbaMzTwU0S63l3Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/chem10.png" alt="" width="1426" height="1246" loading="lazy" decoding="async">
-              </a>
-              <div class="feature-item__text">
-                <h3>
-                  <a href="https://drive.google.com/file/d/1SSYbrn09IO8GH8xXDtbaMzTwU0S63l3Q/view?usp=sharing" target="_blank" rel="noopener noreferrer">Simulating Super-Resolution Fluorescence Microscopy with Quantum Dots</a>
-                </h3>
-                <p>
+            <a class="work-card work-card--project" href="https://drive.google.com/file/d/1SSYbrn09IO8GH8xXDtbaMzTwU0S63l3Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 1">
+              <div class="work-card__plate work-card__plate--top">
+                <img src="images/cards/chem10.png" alt="Manuscript excerpt on simulating super-resolution fluorescence microscopy with quantum dots" width="1426" height="1246" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Simulating Super-Resolution Fluorescence Microscopy with Quantum Dots</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
                   Performed <em>in silico</em> simulations of quantum dot blinking as a novel super-resolution microscopy method.
                 </p>
               </div>
-            </article>
+            </a>
 
-            <article class="feature-item">
-              <a class="feature-item__thumb thumb--plate" href="https://drive.google.com/file/d/1_e7eskTgFRcSIh0b9XWGBo4RcSotOeO8/view?usp=sharing" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
-                <img src="images/cards/il2-aci.png" alt="" width="1460" height="776" loading="lazy" decoding="async">
-              </a>
-              <div class="feature-item__text">
-                <h3>
-                  <a href="https://drive.google.com/file/d/1_e7eskTgFRcSIh0b9XWGBo4RcSotOeO8/view?usp=sharing" target="_blank" rel="noopener noreferrer">Modeling IL-2 + ACT in Tumor Growth</a>
-                </h3>
-                <p>
+            <a class="work-card work-card--project" href="https://drive.google.com/file/d/1_e7eskTgFRcSIh0b9XWGBo4RcSotOeO8/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-reveal style="--stagger: 2">
+              <div class="work-card__plate">
+                <img src="images/cards/il2-aci.png" alt="Mathematical dosing regimen equations for IL-2 and adoptive cellular immunotherapy" width="1460" height="776" loading="lazy" decoding="async">
+              </div>
+              <div class="work-card__content">
+                <div class="work-card__head">
+                  <h3>Modeling IL-2 + ACT in Tumor Growth</h3>
+                  <span class="work-card__arrow" aria-hidden="true">&#8599;</span>
+                </div>
+                <p class="work-card__desc">
                   Built and analyzed a systems model exploring dosing synergies between IL-2 and adoptive cellular immunotherapy (ACT) to study tumor-growth dynamics.
                 </p>
               </div>
-            </article>
+            </a>
           </div>
         </div>
       </section>
 
-      <!-- Honors and Awards -->
-      <section class="band" id="honors">
-        <h2 class="band__label">Honors &amp; Awards</h2>
+      <!-- Honors & Awards -->
+      <section class="band" id="honors" data-section>
+        <div class="band__rule" aria-hidden="true"></div>
+        <h2 class="band__label" data-reveal>Honors &amp; Awards</h2>
         <div class="band__body">
           <ol class="ledger ledger--honors">
-            <li>
+            <li data-reveal style="--stagger: 0">
+              <span class="ledger__year">2026</span>
+              <div>
+                <p class="honor-title">Rhodes Scholarship Finalist</p>
+                <p class="honor-detail"><em>The Rhodes Trust</em> (District 10)</p>
+              </div>
+            </li>
+            <li data-reveal style="--stagger: 1">
               <span class="ledger__year">2026</span>
               <div>
                 <p class="honor-title">TIME &times; Aoki Foundation Grant Recipient</p>
                 <p class="honor-detail"><em>TIME Initiative; Aoki Foundation</em> (1 of 11 selected globally). Grant support to organize and host the Immune Aging Series.</p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 2">
               <span class="ledger__year">2025</span>
               <div>
                 <p class="honor-title">TIME &times; age1 Exploration Grant Recipient</p>
                 <p class="honor-detail"><em>age1 Venture Capital; TIME Initiative</em> (1 of 4 selected globally). Selected to represent next-generation aging biology leaders at ARDD 2025.</p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 3">
               <span class="ledger__year">2025, 2026</span>
               <div>
                 <p class="honor-title">John Harvard Scholar</p>
                 <p class="honor-detail"><em>Dean of Harvard College</em> (top 5% of class, awarded twice)</p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 4">
               <span class="ledger__year">2024, 2026</span>
               <div>
                 <p class="honor-title">Harvard College Research Program Grant Recipient</p>
                 <p class="honor-detail"><em>Harvard Office of Undergraduate Research &amp; Fellowships</em> (awarded three times)</p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 5">
               <span class="ledger__year">2025</span>
               <div>
                 <p class="honor-title">Herchel-Smith Fellow</p>
                 <p class="honor-detail"><em>Herchel Smith Fund</em></p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 6">
               <span class="ledger__year">2024</span>
               <div>
                 <p class="honor-title">Program for Research in Science &amp; Engineering (PRISE) Fellow</p>
                 <p class="honor-detail"><em>Harvard Office of Undergraduate Research &amp; Fellowships</em></p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 7">
               <span class="ledger__year">2023</span>
               <div>
                 <p class="honor-title">1st Place Poster Presentation Award</p>
                 <p class="honor-detail"><em>Beckman Institute of Advanced Science and Technology; ResearcHStart</em></p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 8">
               <span class="ledger__year">2023</span>
               <div>
                 <p class="honor-title">Jessie Chambers Scholarship</p>
                 <p class="honor-detail"><em>National Junior Classical League</em> (1 of 8 recipients)</p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 9">
               <span class="ledger__year">2023</span>
               <div>
                 <p class="honor-title">National Latin Exam Scholarship</p>
                 <p class="honor-detail"><em>NLE Scholarship Committee</em> (1 of 12 recipients)</p>
               </div>
             </li>
-            <li>
+            <li data-reveal style="--stagger: 10">
               <span class="ledger__year">2022</span>
               <div>
                 <p class="honor-title">Congressional Award, Bronze Medal</p>
@@ -508,9 +582,10 @@
     </main>
 
     <!-- Contact / Footer -->
-    <footer class="band band--footer" id="contact">
-      <h2 class="band__label">Contact</h2>
-      <div class="band__body footer-body">
+    <footer class="band band--footer" id="contact" data-section>
+      <div class="band__rule" aria-hidden="true"></div>
+      <h2 class="band__label" data-reveal>Contact</h2>
+      <div class="band__body footer-body" data-reveal>
         <ul class="inline-links" aria-label="Contact links">
           <li><a href="mailto:emehra@broadinstitute.org">Email</a></li>
           <li><a href="https://eshanmehra.substack.com/" target="_blank" rel="noopener noreferrer">Substack</a></li>
@@ -524,6 +599,7 @@
     </footer>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>

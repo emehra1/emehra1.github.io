@@ -8,9 +8,9 @@ Static HTML, CSS, and a 30-line theme script with no build step.
 
 ```
 index.html               All page content and metadata
-assets/css/styles.css    Editorial layout and dark/light themes
-assets/js/main.js        Light/dark theme toggle
-images/                  Profile portrait and section artwork
+assets/css/styles.css    Pure-black editorial layout, gallery cards, scroll transitions, light mode
+assets/js/main.js        Original particles.js config, scroll reveals, image parallax, theme toggle
+images/                  Profile portrait and card artwork
 _config.yml              Excludes archive/ and README.md from GitHub Pages
 archive/v1/              Archive of the previous modern-resume-theme Jekyll site
 ```

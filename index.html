@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+
+  <title>Eshan Mehra | Buenrostro Lab, Broad Institute &amp; Harvard University</title>
+  <meta name="description" content="Building single-cell tools to make the drivers of chronic disease visible before disease appears. Researcher in Buenrostro Lab at the Broad Institute.">
+  <meta name="author" content="Eshan Mehra">
+  <link rel="canonical" href="https://eshanmehra.xyz/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eshanmehra.xyz/">
+  <meta property="og:title" content="Eshan Mehra">
+  <meta property="og:description" content="Building single-cell tools to make the drivers of chronic disease visible before disease appears. Researcher in Buenrostro Lab at the Broad Institute.">
+  <meta property="og:image" content="https://eshanmehra.xyz/images/profile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@emehra30">
+  <meta name="twitter:title" content="Eshan Mehra">
+  <meta name="twitter:description" content="Building single-cell tools to make the drivers of chronic disease visible before disease appears. Researcher in Buenrostro Lab at the Broad Institute.">
+  <meta name="twitter:image" content="https://eshanmehra.xyz/images/profile.jpg">
+
+  <!-- Favicons -->
+  <link rel="icon" href="favicon.png" sizes="512x512" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png" sizes="512x512">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Eshan Mehra",
+    "url": "https://eshanmehra.xyz/",
+    "image": "https://eshanmehra.xyz/images/profile.jpg",
+    "sameAs": [
+      "https://www.linkedin.com/in/eshan-mehra-86aa26201/",
+      "https://scholar.google.com/citations?user=nJMnE9EAAAAJ&hl=en",
+      "https://x.com/emehra30",
+      "https://eshanmehra.substack.com/",
+      "https://github.com/emehra1"
+    ],
+    "affiliation": [
+      {
+        "@type": "Organization",
+        "name": "Broad Institute of MIT and Harvard"
+      },
+      {
+        "@type": "Organization",
+        "name": "Harvard University"
+      }
+    ],
+    "description": "Building single-cell tools to make the drivers of chronic disease visible before disease appears. Researcher in Buenrostro Lab at the Broad Institute."
+  }
+  </script>
+
+  <!-- Prevent theme flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('eshan-theme');
+        if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Subtle Optical Cellular Field Canvas -->
+  <canvas id="ambient-field" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation -->
+  <header class="site-nav" id="siteNav">
+    <div class="site-nav__inner container">
+      <a class="site-nav__brand" href="#top" aria-label="Eshan Mehra, back to top">
+        <span class="site-nav__dot" aria-hidden="true"></span>
+        <span>Eshan Mehra</span>
+      </a>
+
+      <nav class="site-nav__links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#experience">Experience</a>
+        <a href="#clinical">Clinical</a>
+        <a href="#writing">Writing</a>
+        <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
+        <a href="#honors">Honors</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="site-nav__controls">
+        <button class="icon-control" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="icon-control menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <span class="mono-label">Navigation</span>
+      <button class="icon-control" id="menuClose" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__links">
+      <a href="#about"><span class="drawer-idx">01</span>About</a>
+      <a href="#research"><span class="drawer-idx">02</span>Research</a>
+      <a href="#experience"><span class="drawer-idx">03</span>Experience</a>
+      <a href="#clinical"><span class="drawer-idx">04</span>Clinical Experience</a>
+      <a href="#writing"><span class="drawer-idx">05</span>Writing</a>
+      <a href="#publications"><span class="drawer-idx">06</span>Publications &amp; Presentations</a>
+      <a href="#projects"><span class="drawer-idx">07</span>Projects</a>
+      <a href="#honors"><span class="drawer-idx">08</span>Honors &amp; Awards</a>
+      <a href="#contact"><span class="drawer-idx">09</span>Contact</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <!-- ======================================================
+         HERO
+    ======================================================= -->
+    <section class="hero" id="top">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="hero__eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Buenrostro Lab &middot; Broad Institute of MIT and Harvard
+          </p>
+
+          <h1 class="hero__name">Eshan Mehra</h1>
+
+          <p class="hero__affiliation">
+            A.B. Chemistry &amp; Physics and Human Developmental &amp; Regenerative Biology, Harvard University (2027)
+          </p>
+
+          <p class="hero__lead">
+            Building single-cell tools to make the drivers of chronic disease visible before disease appears, and building the rooms that help a young field move.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn-primary" href="mailto:emehra@broadinstitute.org">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>emehra@broadinstitute.org</span>
+            </a>
+
+            <button class="btn-ghost copy-email-btn" type="button" data-email="emehra@broadinstitute.org" aria-label="Copy email address">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span class="copy-label">Copy</span>
+            </button>
+          </div>
+
+          <ul class="social-strip" aria-label="External profiles">
+            <li>
+              <a href="https://eshanmehra.substack.com/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 5h16M4 9h16M4 13h16v8l-8-4.5L4 21v-8z"></path>
+                </svg>
+                <span>Substack</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://scholar.google.com/citations?user=nJMnE9EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+                <span>Scholar</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/eshan-mehra-86aa26201/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/emehra30" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                  <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                </svg>
+                <span>X</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/emehra1" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="hero__portrait-wrap">
+          <div class="portrait-frame">
+            <img
+              class="portrait-img"
+              src="images/profile.jpg"
+              alt="Portrait of Eshan Mehra"
+              width="2106"
+              height="2121"
+              fetchpriority="high"
+            >
+          </div>
+          <figcaption class="portrait-caption">
+            <span>Cambridge, MA</span>
+            <span>Broad &middot; Harvard</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         01 / ABOUT
+    ======================================================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">01</span>
+          <h2 class="section-title">About</h2>
+        </div>
+
+        <div class="about-layout" data-reveal>
+          <aside class="about-aside" aria-label="Core themes">
+            <div class="pillar">
+              <span class="pillar__num">I. Tools</span>
+              <p class="pillar__text">Methods that read how regulatory programs in individual cells drift off course before disease manifests.</p>
+            </div>
+            <div class="pillar">
+              <span class="pillar__num">II. Rooms</span>
+              <p class="pillar__text">Connective institutions bridging academia, biotech, clinical practice, and policy in aging biology.</p>
+            </div>
+          </aside>
+
+          <div class="about-prose">
+            <p>
+              While powerful, medicine regularly waits for failure, letting disease manifest before intervening at emotional, financial, and physical costs. By then, the underlying biological decline has progressed for years, unseen. Training in cancer biology and public health, I understood why help arrives late: biological mechanisms of decline are hard to see and even harder to intervene in. Decline in health is not immediate but a gradual loss of regulation and accumulation of molecular damage shaped by environment, lifestyle, and stress. This loss is what we fail to understand and therefore fail to prevent.
+            </p>
+            <p>
+              It tracks with one variable above all: age. In the United States, the median cancer diagnosis comes at 66, the first heart attack near 65, and dementia at 83. Because many chronic diseases cluster in later years, therapeutic victories feel small. Cure every cancer and you add only two or three years to average lifespan, fewer still of quality, because often the same person meets another form of decline.
+            </p>
+            <p class="prose-thesis">
+              So I build tools to make underlying drivers of chronic diseases visible, focusing on methods that read how regulatory programs in individual cells drift off course before disease manifests.
+            </p>
+            <p>
+              The other half of the work is that this field is small on purpose. A few thousand scientists and roughly a billion dollars a year sit against the hundreds of billions spent treating disease after the damage is done. Insurers reimburse treatment, not prevention; trials are built around single diseases, not the drivers beneath them. Good ideas die twice, first in the gaps between people who never meet and then against incentives that make prevention nobody's job.
+            </p>
+            <p class="prose-thesis">
+              So I build rooms too. Connective work is not peripheral to this science. In a field this young, it is how the science moves at all.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         02 / RESEARCH
+    ======================================================= -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">02</span>
+          <h2 class="section-title">Research</h2>
+        </div>
+
+        <div class="research-grid">
+          <!-- Featured Current Lab -->
+          <a class="research-card research-card--featured" href="https://www.buenrostrolab.com/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="research-card__media">
+              <img src="images/cards/buenrostro.jpg" alt="Broad Institute of MIT and Harvard" width="1200" height="728" loading="lazy" decoding="async">
+            </div>
+            <div class="research-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag card-tag--accent">Current &middot; Broad Institute of MIT and Harvard</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Buenrostro Lab</h3>
+              <p class="card-desc">
+                With Jason Buenrostro and Patrick Griffin, I am developing next-generation single-cell omics tools to resolve the regulatory programs that govern cell state and fate under aging and chronic early life stress.
+              </p>
+              <span class="card-link-hint">Visit lab website</span>
+            </div>
+          </a>
+
+          <!-- Previous Labs -->
+          <a class="research-card" href="https://www.syntheticimmunity.net/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="research-card__media">
+              <img src="images/cards/synthetic-immunity.jpg" alt="Dana-Farber Cancer Institute" width="1400" height="1400" loading="lazy" decoding="async">
+            </div>
+            <div class="research-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Dana-Farber Cancer Institute</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Synthetic Immunity Lab</h3>
+              <p class="card-desc">
+                With Ming-Ru Wu, I built logic-gated circuits inducing an immortalized &ldquo;zombie T-cell&rdquo; state in primary murine CD8<sup>+</sup> T cells, then tested whether those cells resist exhaustion in mice carrying B16F10 melanomas.
+              </p>
+            </div>
+          </a>
+
+          <a class="research-card" href="https://labs.feinberg.northwestern.edu/gao/index.html" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="research-card__media">
+              <img src="images/cards/gao-lab.jpg" alt="Northwestern University Feinberg School of Medicine" width="960" height="540" loading="lazy" decoding="async">
+            </div>
+            <div class="research-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Northwestern Feinberg School of Medicine</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Gao Lab</h3>
+              <p class="card-desc">
+                With Ruli Gao, I analyzed Nanopore scRNA-seq from patient-matched renal cell carcinomas and their brain metastases, mapping the transcriptional programs of metastatic progression to find targetable tumor and immune populations.
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         03 / EXPERIENCE
+    ======================================================= -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">03</span>
+          <h2 class="section-title">Experience</h2>
+          <p class="section-sub">Field building, fellowships, and organizations spanning aging biology, biotechnology, and global health.</p>
+        </div>
+
+        <div class="exp-grid">
+          <a class="exp-card" href="https://immuneagingseries.org/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="exp-card__stage exp-card__stage--cover">
+              <img src="images/cards/immune-aging.jpg" alt="Molecular visualization of APC and T-cell receptors" width="1400" height="1050" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Symposium &middot; Founder</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Immune Aging Series</h3>
+              <p class="card-desc">
+                Founded a three-evening symposium at The Engine convening ~100 leaders across academia, biotech, pharma, and venture on immune targets in chronic disease. Funded by the Aoki Foundation and TIME Initiative.
+              </p>
+            </div>
+          </a>
+
+          <a class="exp-card" href="https://aging-initiative.org/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="exp-card__stage exp-card__stage--cover">
+              <img src="images/cards/aging-initiative.jpg" alt="Aging Initiative at Harvard" width="1200" height="699" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Nonprofit &middot; External Partnerships</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Aging Initiative at Harvard</h3>
+              <p class="card-desc">
+                Started as a handful of students in a dining hall; now a nonprofit of more than three thousand people. I led external partnerships, raising $10,000+ from biotech companies and research institutions and building an advisory board bridging academia, industry, and policy.
+              </p>
+            </div>
+          </a>
+
+          <article class="exp-card exp-card--static" data-reveal>
+            <div class="exp-card__stage exp-card__stage--logo exp-card__stage--parchment">
+              <img src="images/cards/time.webp" alt="TIME Initiative logo" width="1500" height="930" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Fellowship &middot; TIME Cast Host</span>
+              </div>
+              <h3 class="card-title">TIME Initiative</h3>
+              <p class="card-desc">
+                1 of 25 fellows backed by the Academy for Health &amp; Lifespan Research. I directed and hosted TIME Cast, interviewing leaders in aging biology, biotechnology, and policy to get the field's arguments in front of people outside it.
+              </p>
+            </div>
+          </article>
+
+          <a class="exp-card" href="https://norn.group/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="exp-card__stage exp-card__stage--logo exp-card__stage--norn">
+              <img src="images/cards/norn.webp" alt="Norn Group logo" width="1500" height="1500" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Norn Group &middot; Strategy Fellow</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Nexus Fellowship</h3>
+              <p class="card-desc">
+                I write strategy memos on how aging-biology findings actually reach clinical practice and R&amp;D pipelines. We scope and fund experimental initiatives sitting between academia, biotechnology, and policy.
+              </p>
+            </div>
+          </a>
+
+          <a class="exp-card" href="https://www.changemakersinaging.org/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="exp-card__stage exp-card__stage--logo exp-card__stage--ice">
+              <img src="images/cards/foa-summit.png" alt="Changemakers in Aging emblem" width="1200" height="922" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Co-Founder &middot; GSA Summit</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Changemakers in Aging</h3>
+              <p class="card-desc">
+                Co-founded the organization and co-hosted its Future of Aging Summit at the 2025 Gerontological Society of America meeting, bringing together 100+ people from academia, industry, and policy to debate what clinical research in aging should look like.
+              </p>
+            </div>
+          </a>
+
+          <a class="exp-card" href="https://nucleate.org/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="exp-card__stage exp-card__stage--logo exp-card__stage--noir">
+              <img src="images/cards/nucleate.png" alt="Nucleate logo" width="1200" height="627" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Co-Lead &middot; Global Thematic Series</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Nucleate Aging Biology</h3>
+              <p class="card-desc">
+                Co-led a global thematic series on aging biology and longevity biotechnology, moderating panels with founders and investors and writing the resource guides that made the technical case legible to both sides.
+              </p>
+            </div>
+          </a>
+
+          <a class="exp-card" href="https://www.openbiolab.org/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="exp-card__stage exp-card__stage--cover">
+              <img src="images/cards/openbio.jpg" alt="Harvard Undergraduate OpenBio Laboratory" width="1200" height="775" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Co-Founder &middot; Biosecurity Chair</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">Harvard OpenBio</h3>
+              <p class="card-desc">
+                Co-founded and chaired the Biosecurity Team; co-hosted the Future of Biology Conference (130+ attendees, keynotes by George Church and Reshma Shetty) and matched 73 underserved students nationwide to research mentors.
+              </p>
+            </div>
+          </a>
+
+          <a class="exp-card" href="https://www.harvardgami.com/" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="exp-card__stage exp-card__stage--logo exp-card__stage--mist">
+              <img src="images/cards/gami.png" alt="GAMI logo" width="310" height="176" loading="lazy" decoding="async">
+            </div>
+            <div class="exp-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Co-Lead &middot; Global Health Delivery</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="card-title">GAMI</h3>
+              <p class="card-desc">
+                Co-led a nurse&ndash;patient matching platform for elderly patients in rural India with Udaya Kumar and IISER Tirupati, mapping the delivery bottlenecks that keep trained homecare out of reach.
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         04 / CLINICAL EXPERIENCE
+    ======================================================= -->
+    <section class="section" id="clinical">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">04</span>
+          <h2 class="section-title">Clinical Experience</h2>
+        </div>
+
+        <article class="spotlight-card" data-reveal>
+          <div class="spotlight-card__media">
+            <img src="images/cards/uganda.jpg" alt="Empower Through Health field team in rural Uganda" width="1400" height="1043" loading="lazy" decoding="async">
+          </div>
+          <div class="spotlight-card__body">
+            <span class="card-tag card-tag--accent">Iganga &amp; Buyende Districts &middot; Rural Uganda</span>
+            <h3 class="spotlight-card__title">Empower Through Health</h3>
+            <p class="spotlight-card__desc">
+              Lived in the Iganga and Buyende districts of rural Uganda studying what happens to mothers and families after child loss, interviewing them directly to find where psychiatric support disappears inside local medical institutions.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         05 / WRITING
+    ======================================================= -->
+    <section class="section" id="writing">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">05</span>
+          <h2 class="section-title">Writing</h2>
+        </div>
+
+        <div class="editorial-list" data-reveal>
+          <a class="editorial-row" href="https://eshanmehra.substack.com/" target="_blank" rel="noopener noreferrer">
+            <span class="editorial-row__meta">Essays</span>
+            <div class="editorial-row__main">
+              <h3 class="editorial-row__title">Substack</h3>
+              <p class="editorial-row__desc">Essays on aging biology, tool-building, and translation.</p>
+            </div>
+            <span class="editorial-row__arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a class="editorial-row" href="https://open.spotify.com/show/2cKPP7AuRMoJFtebMFkeki" target="_blank" rel="noopener noreferrer">
+            <span class="editorial-row__meta">Podcast</span>
+            <div class="editorial-row__main">
+              <h3 class="editorial-row__title">TIME Cast</h3>
+              <p class="editorial-row__desc">Directed and hosted. Interviews with leaders in aging biology, biotechnology, and policy.</p>
+            </div>
+            <span class="editorial-row__arrow" aria-hidden="true">&#8599;</span>
+          </a>
+
+          <a class="editorial-row" href="https://www.huhpr.org/original-content/2024/2/4/how-the-power-shift-in-healthcare-from-providers-to-insurers-is-eroding-physician-patient-relationships-k8kgy" target="_blank" rel="noopener noreferrer">
+            <span class="editorial-row__meta">Article &middot; 2024</span>
+            <div class="editorial-row__main">
+              <h3 class="editorial-row__title">How the power shift in healthcare from providers to insurers is eroding physician-patient relationships</h3>
+              <p class="editorial-row__desc"><span class="author-me">Mehra, E.</span> (2024). <em>Harvard Undergraduate Health Policy Review</em>.</p>
+            </div>
+            <span class="editorial-row__arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         06 / PUBLICATIONS & PRESENTATIONS
+    ======================================================= -->
+    <section class="section" id="publications">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">06</span>
+          <h2 class="section-title">Publications &amp; Presentations</h2>
+        </div>
+
+        <div class="pub-group" data-reveal>
+          <h3 class="sub-label">Abstracts</h3>
+          <ol class="pub-list">
+            <li class="pub-item">
+              <span class="pub-year">2025</span>
+              <div class="pub-content">
+                <p class="pub-citation">
+                  Fedorovskyy, M., Dasariraju, S., Simonini, S., <strong class="author-me">Mehra, E.</strong>, Law, C., Khera, N., Rajagopal, K., &amp; Orkaby, A. (2025).
+                  Aging Initiative: A student-led model for advancing aging research with a translational focus.
+                  <em>Innovation in Aging</em>.
+                </p>
+                <a class="doi-pill" href="https://doi.org/10.1093/geroni/igaf122.3536" target="_blank" rel="noopener noreferrer">
+                  <span>doi: 10.1093/geroni/igaf122.3536</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="pub-group" data-reveal>
+          <h3 class="sub-label">Presentations</h3>
+          <ol class="pub-list">
+            <li class="pub-item">
+              <span class="pub-year">2026</span>
+              <div class="pub-content">
+                <p class="pub-citation">
+                  <strong class="author-me">Mehra, E.</strong>, Griffin, P., Rogers, C., Cooper, B., &amp; Buenrostro, J. (2026).
+                  <em>Engineering a scalable single-cell methylation sequencing platform</em>.
+                  Poster presentation. Harvard University, Cambridge, MA.
+                </p>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2025</span>
+              <div class="pub-content">
+                <p class="pub-citation">
+                  Emani, V., An, D., <strong class="author-me">Mehra, E.</strong> (2025).
+                  <em>A digital platform to improve access &amp; affordability of trained homecare medical nurses in India</em>.
+                  Poster presentation. Harvard University, Cambridge, MA.
+                </p>
+              </div>
+            </li>
+            <li class="pub-item">
+              <span class="pub-year">2023</span>
+              <div class="pub-content">
+                <p class="pub-citation">
+                  <strong class="author-me">Mehra, E.</strong>, Lu, L., Lin, H.-Y., Shiau, C.-K., Pan, T., &amp; Gao, R. (2023).
+                  <em>Studying cell fate trajectories of renal cell carcinomas in brain metastasis</em>.
+                  Poster presentation. Lurie Cancer Research Center, Northwestern University Feinberg School of Medicine, Chicago, IL; Harvard University, Cambridge, MA.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         07 / PROJECTS
+    ======================================================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">07</span>
+          <h2 class="section-title">Projects</h2>
+        </div>
+
+        <div class="projects-grid">
+          <a class="project-card" href="https://drive.google.com/file/d/1jVz_gRrl2Z6W7DQ15xxsLWaqAAJNtu-U/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="project-card__plate">
+              <img src="images/cards/scrb155.png" alt="Volcano plot and heatmap of CD8+ memory T-cell RNA-seq differential expression" width="1228" height="748" loading="lazy" decoding="async">
+            </div>
+            <div class="project-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">RNA-seq &amp; ATAC-seq</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="project-card__title">Chronic Expansion Reprograms Memory CD8<sup>+</sup> T Cells Toward Poised Exhaustion</h3>
+              <p class="card-desc">
+                Reanalyzed longitudinal RNA-seq and ATAC-seq data to show that repeated CD8<sup>+</sup> T-cell expansion drives epigenetic and transcriptional programs associated with poised exhaustion while preserving proliferative capacity.
+              </p>
+              <span class="card-link-hint">Read paper</span>
+            </div>
+          </a>
+
+          <a class="project-card" href="https://drive.google.com/file/d/1SSYbrn09IO8GH8xXDtbaMzTwU0S63l3Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="project-card__plate project-card__plate--top">
+              <img src="images/cards/chem10.png" alt="Manuscript excerpt on simulating super-resolution fluorescence microscopy with quantum dots" width="1426" height="1246" loading="lazy" decoding="async">
+            </div>
+            <div class="project-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">In Silico Biophysics</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="project-card__title">Simulating Super-Resolution Fluorescence Microscopy with Quantum Dots</h3>
+              <p class="card-desc">
+                Performed <em>in silico</em> simulations of quantum dot blinking as a novel super-resolution microscopy method.
+              </p>
+              <span class="card-link-hint">Read paper</span>
+            </div>
+          </a>
+
+          <a class="project-card" href="https://drive.google.com/file/d/1_e7eskTgFRcSIh0b9XWGBo4RcSotOeO8/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-reveal>
+            <div class="project-card__plate">
+              <img src="images/cards/il2-aci.png" alt="Mathematical dosing regimen equations for IL-2 and adoptive cellular immunotherapy" width="1460" height="776" loading="lazy" decoding="async">
+            </div>
+            <div class="project-card__body">
+              <div class="card-meta-row">
+                <span class="card-tag">Systems Modeling</span>
+                <span class="card-arrow" aria-hidden="true">&#8599;</span>
+              </div>
+              <h3 class="project-card__title">Modeling IL-2 + ACT in Tumor Growth</h3>
+              <p class="card-desc">
+                Built and analyzed a systems model exploring dosing synergies between IL-2 and adoptive cellular immunotherapy (ACT) to study tumor-growth dynamics.
+              </p>
+              <span class="card-link-hint">Read paper</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         08 / HONORS & AWARDS
+    ======================================================= -->
+    <section class="section" id="honors">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="section-index">08</span>
+          <h2 class="section-title">Honors &amp; Awards</h2>
+        </div>
+
+        <div class="honors-grid" data-reveal>
+          <article class="honor-item honor-item--featured">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">TIME &times; Aoki Foundation Grant Recipient</h3>
+              <span class="honor-item__year">2026</span>
+            </div>
+            <p class="honor-item__org">TIME Initiative; Aoki Foundation <span class="honor-badge">1 of 11 globally</span></p>
+            <p class="honor-item__note">Grant support to organize and host the Immune Aging Series.</p>
+          </article>
+
+          <article class="honor-item honor-item--featured">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">TIME &times; age1 Exploration Grant Recipient</h3>
+              <span class="honor-item__year">2025</span>
+            </div>
+            <p class="honor-item__org">age1 Venture Capital; TIME Initiative <span class="honor-badge">1 of 4 globally</span></p>
+            <p class="honor-item__note">Selected to represent next-generation aging biology leaders at ARDD 2025.</p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">John Harvard Scholar</h3>
+              <span class="honor-item__year">2025, 2026</span>
+            </div>
+            <p class="honor-item__org">Dean of Harvard College <span class="honor-badge">Top 5% of class, 2&times;</span></p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">Harvard College Research Program Grant Recipient</h3>
+              <span class="honor-item__year">2024, 2026</span>
+            </div>
+            <p class="honor-item__org">Harvard Office of Undergraduate Research &amp; Fellowships <span class="honor-badge">Awarded 3&times;</span></p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">Herchel-Smith Fellow</h3>
+              <span class="honor-item__year">2025</span>
+            </div>
+            <p class="honor-item__org">Herchel Smith Fund</p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">Program for Research in Science &amp; Engineering (PRISE) Fellow</h3>
+              <span class="honor-item__year">2024</span>
+            </div>
+            <p class="honor-item__org">Harvard Office of Undergraduate Research &amp; Fellowships</p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">1st Place Poster Presentation Award</h3>
+              <span class="honor-item__year">2023</span>
+            </div>
+            <p class="honor-item__org">Beckman Institute of Advanced Science and Technology; ResearcHStart</p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">Jessie Chambers Scholarship</h3>
+              <span class="honor-item__year">2023</span>
+            </div>
+            <p class="honor-item__org">National Junior Classical League <span class="honor-badge">1 of 8 recipients</span></p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">National Latin Exam Scholarship</h3>
+              <span class="honor-item__year">2023</span>
+            </div>
+            <p class="honor-item__org">NLE Scholarship Committee <span class="honor-badge">1 of 12 recipients</span></p>
+          </article>
+
+          <article class="honor-item">
+            <div class="honor-item__top">
+              <h3 class="honor-item__title">Congressional Award, Bronze Medal</h3>
+              <span class="honor-item__year">2022</span>
+            </div>
+            <p class="honor-item__org">United States Congress</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================
+         09 / CONTACT
+    ======================================================= -->
+    <section class="section section--contact" id="contact">
+      <div class="container">
+        <div class="contact-card" data-reveal>
+          <div class="contact-card__copy">
+            <span class="section-index">09 &middot; Contact</span>
+            <h2 class="contact-card__title">Get in touch</h2>
+            <p class="contact-card__lead">
+              Always glad to talk about single-cell tools, aging biology, translation, and building rooms around early ideas.
+            </p>
+          </div>
+
+          <div class="contact-card__actions">
+            <div class="contact-email-row">
+              <a class="btn-primary btn-primary--lg" href="mailto:emehra@broadinstitute.org">
+                <span>emehra@broadinstitute.org</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <button class="btn-ghost copy-email-btn" type="button" data-email="emehra@broadinstitute.org" aria-label="Copy email address">
+                <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span class="copy-label">Copy</span>
+              </button>
+            </div>
+
+            <div class="contact-links">
+              <a href="https://x.com/emehra30" target="_blank" rel="noopener noreferrer">X / Twitter <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://scholar.google.com/citations?user=nJMnE9EAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://www.linkedin.com/in/eshan-mehra-86aa26201/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/emehra1" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://eshanmehra.substack.com/" target="_blank" rel="noopener noreferrer">Substack <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Eshan Mehra &middot; <a href="mailto:emehra@broadinstitute.org">emehra@broadinstitute.org</a></p>
+      <a class="back-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
